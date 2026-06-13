@@ -1,0 +1,47 @@
+version: '3.8'
+services:
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: nflstats
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/1-schema.sql
+      - ./database/views.sql:/docker-entrypoint-initdb.d/2-views.sql
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/3-seed.sql
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  ingestion:
+    build: ./ingestion
+    depends_on:
+      - db
+    environment:
+      DB_HOST: db
+      DB_NAME: nflstats
+      DB_USER: postgres
+      DB_PASS: postgres
+
+  backend:
+    build: ./backend
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+      - ingestion
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/nflstats
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:

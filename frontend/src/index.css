@@ -1,0 +1,99 @@
+:root {
+  --steelers-gold: #FFB612;
+  --steelers-black: #101820;
+  --bg-color: #f4f6f8;
+  --card-bg: #ffffff;
+  --text-primary: #333333;
+  --text-secondary: #666666;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  margin: 0;
+  padding: 0;
+}
+
+.dashboard {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--steelers-gold);
+}
+
+header h1 {
+  color: var(--steelers-black);
+  margin: 0;
+}
+
+.logo {
+  height: 60px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.card h2 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  color: var(--steelers-black);
+  font-size: 1.25rem;
+}
+
+.standings-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.standings-table th, .standings-table td {
+  padding: 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.standings-table th.sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.standings-table th.sortable:hover {
+  color: var(--steelers-gold);
+}
+
+.steelers-row {
+  background-color: rgba(255, 182, 18, 0.1);
+  font-weight: bold;
+}
+
+.positive {
+  color: green;
+}
+
+.negative {
+  color: red;
+}
